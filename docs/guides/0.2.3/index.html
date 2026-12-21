@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CaptureFolio 0.2.3 User Guide</title>
+<link rel="canonical" href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">
+<meta name="description" content="Learn how to capture, edit, organize, export and back up screenshots in CaptureFolio 0.2.3 for Chrome.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fffefa;--ink:#202522;--rust:#a53614;--pine:#205745;--line:#deded5;--quiet:#535e58}
+body{margin:0;background:#f2f1ea;color:var(--ink);font:17px/1.55 "Segoe UI",Arial,sans-serif}
+a{color:var(--pine);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid #3373c1;outline-offset:4px}
+header{background:#172d26;color:white}
+header div,.layout{max-width:1240px;margin:auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+header div{min-height:74px}
+header a{display:flex;align-items:center;color:white;gap:11px;text-decoration:none;font-size:21px;font-weight:700;letter-spacing:-.6px}
+.logo{width:24px;height:24px;border:4px dashed #ff986a;border-radius:7px}
+button{border:1px solid #9bb5a9;background:transparent;border-radius:8px;color:white;padding:9px 15px;font-size:15px;font-family:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#2d493f}
+.layout{align-items:flex-start;margin:32px auto 60px}
+aside{position:sticky;top:16px;flex:0 0 248px;padding:14px 0;max-height:calc(100vh - 32px);overflow:auto}
+nav{display:grid;margin:14px 0 20px}
+nav a{text-decoration:none;font-weight:600;padding:9px 8px;color:var(--ink);border-radius:7px;font-size:16px}
+nav a:hover,nav a[aria-current]{background:#e0e7de;color:var(--pine)}
+nav span{font:600 13px Consolas,monospace;margin-right:12px;color:var(--rust)}
+aside p{font-size:14px;color:var(--quiet);margin:0 8px}
+aside .eyebrow{margin-left:8px}
+main{flex:1;min-width:0}
+article{padding:clamp(25px,4vw,60px);background:var(--paper);border:1px solid var(--line);border-radius:17px;scroll-margin-top:16px;margin-bottom:24px}
+.eyebrow,footer,.diagram figcaption,.folio{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--rust)}
+.eyebrow{display:flex;justify-content:space-between;gap:6px;align-items:center}
+h1,h2{font:600 clamp(32px,3.2vw,49px)/1.1 Georgia,serif;letter-spacing:-1.1px;margin:15px 0}
+h3{font-size:20px;line-height:1.3;margin:24px 0 7px;letter-spacing:-.4px}
+p,ol,ul{margin:0 0 13px}
+.lead{font-size:1.12em;color:var(--quiet);margin:0 0 25px}
+ol,ul{padding-left:1.35em}
+li{margin-bottom:12px;padding-left:5px}
+li::marker{color:var(--rust);font-weight:700}
+.split{display:grid;grid-template-columns:1.28fr 1fr;gap:28px;align-items:start;margin:23px 0}
+.split h3:first-child{margin-top:0}
+.diagram{margin:0;min-width:0}
+.panel{background:#1c2025;padding:16px;border-radius:13px;color:#f9fafb;font:500 15px/1.4 "Segoe UI",Arial,sans-serif}
+.panel strong{display:block;margin-bottom:10px}
+.panel small{font-size:13px;color:#c4cbd2}
+.line,.chips{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.line{justify-content:space-between;padding:8px 5px;border-bottom:1px solid #41474f}
+.line:last-child{border:0}
+.chips{margin:7px 0}
+.chips span,.panel em{font:inherit;font-size:14px;border-radius:6px;padding:5px 8px;border:1px solid #515761;color:#eef5ff;background:#292e34}
+.panel .hot{background:#ab390c;color:#fff;border-color:#e26a39}
+.panel .blue{background:#125faf;color:#fff}
+.panel .green{background:#176745;color:#fff}
+.panel .violet{background:#7132be;color:#fff}
+.panel .chosen{background:#2e4255;color:#c8e6ff;border-radius:5px}
+.panel .red{color:#ff9696}
+.panel .row{padding:11px;margin-top:8px;border-radius:7px;font-weight:700}
+.diagram figcaption{letter-spacing:0;text-transform:none;text-align:center;margin-top:8px;color:var(--quiet);font-size:13px;font-weight:500}
+.callout{padding:17px 20px;margin-top:24px;background:#eaf2ea;border-left:4px solid var(--pine);border-radius:0 8px 8px 0}
+.warn{background:#fff1e5;border-color:var(--rust)}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{width:30%;color:var(--pine)}
+code,kbd{font-size:.92em;overflow-wrap:anywhere}
+kbd{font:600 .88em "Segoe UI",Arial,sans-serif;border:1px solid #bec9c0;background:#f1f3ef;border-bottom-width:2px;padding:2px 5px;border-radius:4px}
+footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;letter-spacing:.6px;gap:10px}
+.folio,.paper{display:none}
+@media screen and (max-width:1050px){.layout{display:block;margin-top:10px}aside{position:static;max-height:none}nav{grid-template-columns:repeat(4,1fr);margin:5px 0}nav a{font-size:14px}nav span{margin-right:5px}aside p{display:none}}
+@media screen and (max-width:740px){header div,.layout{padding:0 12px;gap:6px}header a{font-size:17px;gap:7px}.logo{width:18px;height:18px;border-width:3px}button{font-size:13px;padding:8px}header div{min-height:58px}body{font-size:16px}article{padding:22px 17px;border-radius:12px}.split{display:flex;flex-direction:column;gap:12px}.diagram{width:100%;max-width:390px;margin:auto}nav{grid-template-columns:1fr 1fr}nav a{padding:6px 3px;font-size:13px}td,th{display:block;padding:6px 0}th{width:auto;border:0;padding-bottom:0}td{padding-bottom:12px}footer{font-size:11px}.eyebrow{font-size:11px}.lead{font-size:1.05em}}
+@page{size:letter;margin:0}
+@media print{
+*{print-color-adjust:exact}
+body{font:11.25pt/1.4 "Segoe UI",Arial,sans-serif;background:white}
+header,aside,footer,.web{display:none}
+.layout,main{display:block;margin:0;padding:0}
+article{background:white;position:relative;height:10.99in;padding:.56in .64in .8in;margin:0;break-after:page;border:0;border-radius:0}
+article:last-child{break-after:auto}
+.folio{display:flex;justify-content:space-between;position:absolute;bottom:.42in;left:.64in;right:.64in;border-top:1px solid #a6ada5;padding-top:10px;color:var(--pine);letter-spacing:1px}
+.folio a{text-decoration:none}
+.paper{display:block}
+h1,h2{font-size:30pt;margin:18px 0 12px}
+h3{font-size:14pt;margin:22px 0 6px}
+.lead{font-size:13.4pt}
+.split{gap:24px}
+.panel{font-size:14px}
+td,th{padding:8px 7px}
+.callout{margin-top:17px;padding:13px 16px}
+h3{margin-top:18px}
+li{margin-bottom:9px}
+.split{margin:18px 0}
+}
+</style>
+</head>
+<body id="top">
+<header><div><a href="#top"><span class="logo" aria-hidden="true"></span>CaptureFolio</a><button type="button" onclick="window.print()">Print / Save PDF</button></div></header>
+<div class="layout">
+<aside><div class="eyebrow">User guide · 0.2.3</div>
+<nav aria-label="Guide chapters">
+<a href="#capture"><span>01</span>First capture</a>
+<a href="#details"><span>02</span>Capture details</a>
+<a href="#editing"><span>03</span>Edit &amp; save</a>
+<a href="#layers"><span>04</span>Layers</a>
+<a href="#gallery"><span>05</span>Gallery</a>
+<a href="#share"><span>06</span>Export &amp; share</a>
+<a href="#backup"><span>07</span>Backup &amp; restore</a>
+<a href="#help"><span>08</span>Shortcuts &amp; help</a>
+</nav>
+<p>Choose <b>Save as PDF</b> in the print dialog for an offline copy.</p><br class="web">
+<p><a href="https://5c0ttp.github.io/captureflow/">Earlier CaptureFlow docs</a></p>
+</aside>
+<main>
+<article id="capture" aria-labelledby="capture-heading">
+<div class="eyebrow"><span>01 &nbsp; / &nbsp; First capture</span><span>Version 0.2.3</span></div>
+<h1 id="capture-heading">CaptureFolio user guide</h1>
+<p class="lead">Take your first screenshot, mark it up and find it again in the Gallery.</p>
+<h3>Start on a web page</h3>
+<p>Open the page you want to keep. In Chrome, click the puzzle piece, then choose <strong>CaptureFolio</strong>. Use the pin beside its name to keep the icon on your toolbar.</p>
+<div class="split"><div>
+<h3>Choose what to include</h3>
+<ol><li><strong>Visible area</strong> captures what you see in the tab. Use it for a chart or a message already in view.</li>
+<li><strong>Full page</strong> scrolls through the page. Let it finish before you switch tabs or scroll.</li>
+<li><strong>Selected region</strong> lets you drag a box around just the portion you need.</li></ol>
+</div>
+<figure class="diagram"><div class="panel"><strong>CaptureFolio</strong><div class="line">Delay <small>Now &nbsp; 3 sec &nbsp; 5 sec &nbsp; 10 sec</small></div>
+<div class="row hot">Visible area</div><div class="row blue">Full page</div><div class="row violet">Selected region</div><div class="chips"><span>Gallery</span><span>Sidebar</span><span>Settings</span></div></div><figcaption>The capture menu, simplified</figcaption></figure></div>
+<h3>Give the capture a useful name</h3>
+<p>The original goes into the current Chrome profile. In the editor, check the title, make your changes and click the disk icon to <strong>Save</strong>. Open <strong>Gallery</strong> from the menu and search for the title.</p>
+<div class="callout"><strong>Capturing a menu?</strong> Choose a 5-second delay and <strong>Visible area</strong>. Open the menu on the page while the timer runs and keep it open until the capture finishes.</div>
+<p class="paper" style="margin-top:24px"><strong>In this guide</strong> &nbsp; 02 Details &nbsp; · &nbsp; 03 Editing &nbsp; · &nbsp; 04 Layers &nbsp; · &nbsp; 05 Gallery<br>06 Sharing &nbsp; · &nbsp; 07 Backups &nbsp; · &nbsp; 08 Shortcuts and help</p>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#details">Next · Capture details →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>01 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="details" aria-labelledby="details-heading">
+<div class="eyebrow"><span>02 &nbsp; / &nbsp; Capture details</span><span>Version 0.2.3</span></div>
+<h2 id="details-heading">Make a capture easy to find</h2>
+<p class="lead">Give the image a name you’ll remember. Add just enough context to explain why you kept it.</p>
+<div class="split"><div>
+<h3>Fill in the details</h3>
+<p>Open a capture and choose <strong>Show details</strong> if the editor is expanded. Keep a title, then click a <strong>+</strong> label to reveal an empty optional field. Fields with text already appear.</p>
+<p>Try <strong>Trail surveys</strong> for the title and <strong>Compare the north and south routes in July</strong> for the description.</p>
+<p>Use <strong>×</strong> to clear a field, type its replacement and <strong>Save</strong>.</p></div>
+<figure class="diagram"><div class="panel"><small>Title &nbsp; Required</small><div class="line">Trail surveys <small>×</small></div><div class="chips"><span>+ Group</span><span>+ Description</span><span>+ Project</span><span>+ Tags</span></div><div class="chips"><span>Auto-fill</span></div><div class="line"><small>Suggested group</small><em>+ Reports</em></div><div class="line"><small>Suggested tags</small><em>+ Trail</em></div></div><figcaption>Click a suggestion to accept it.</figcaption></figure></div>
+<h3>Pick the right field</h3>
+<table><tr><th>Group</th><td>Choose one home for the capture, such as Reports.</td></tr><tr><th>Project</th><td>Connect related work across groups, such as Summer fieldwork.</td></tr><tr><th>Tags</th><td>Use short keywords separated by commas. Remove a tag with its × control or edit the list, then save.</td></tr></table>
+<h3>Check automatic suggestions</h3>
+<p><strong>Auto-fill</strong> looks for missing title and description text in saved details or available image information. It keeps text you already entered. Some pages provide very little information.</p>
+<div class="callout"><strong>For more privacy</strong>, open <strong>Settings → Preferences</strong>. Capture page information is on by default. Turn it off for future captures, or adjust automatic text and suggestions separately. Review source links and descriptions before sharing.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#editing">Next · Edit &amp; save →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>02 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="editing" aria-labelledby="editing-heading">
+<div class="eyebrow"><span>03 &nbsp; / &nbsp; Edit &amp; save</span><span>Version 0.2.3</span></div>
+<h2 id="editing-heading">Point out what matters</h2>
+<p class="lead">Use an arrow to draw attention to a number. Apply the arrow first, then save your work.</p>
+<figure class="diagram"><div class="panel"><div class="line">Trail surveys <span><em class="green">✓ Apply</em> &nbsp; Save</span></div>
+<div class="chips"><span>Move</span><span>Crop</span><span>Shapes</span><span class="blue">↗ Arrow</span><span>Text</span><span>Layers</span></div>
+<div class="line"><small>Color &nbsp; #D93900</small><small>Size &nbsp; 12%</small><small>Opacity &nbsp; 100%</small></div></div><figcaption>Editor controls with names shown for the toolbar icons</figcaption></figure>
+<h3>Add your first arrow</h3>
+<ol><li>Hover over a tool to see its name. Select <strong>Arrow</strong>, then choose a color, size and opacity.</li>
+<li>Drag from an empty part of the image toward the number. Adjust the endpoints until the arrow points where you want.</li>
+<li>Click the green <strong>Apply</strong> button to finish the arrow. Use <strong>Undo</strong> if you want to try again.</li>
+<li>Click <strong>Save</strong> or press <kbd>Ctrl</kbd> + <kbd>S</kbd> on Windows or <kbd>⌘</kbd> + <kbd>S</kbd> on Mac. Reopen the image in the Gallery to see the saved result.</li></ol>
+<h3>Three common edits</h3>
+<table><tr><th>Crop</th><td>Drag around the part you want to keep. Check the edges, then apply the crop.</td></tr><tr><th>Shapes or text</th><td>Choose a rectangle or oval to outline an area. Use Text to add a short label. Apply when prompted.</td></tr><tr><th>Resize</th><td>Use Resize beside Dimensions in the details panel to change the entire image. Keep the aspect ratio to avoid stretching.</td></tr></table>
+<div class="callout"><strong>Save is gray?</strong> Check for a pending Apply button. If you opened a saved image and haven’t changed anything, Save stays disabled.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#layers">Next · Layers →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>03 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="layers" aria-labelledby="layers-heading">
+<div class="eyebrow"><span>04 &nbsp; / &nbsp; Layers</span><span>Version 0.2.3</span></div>
+<h2 id="layers-heading">Edit one layer at a time</h2>
+<p class="lead">Keep annotations separate from the screenshot so you can move or fade them together.</p>
+<div class="split"><div>
+<h3>Make an annotation layer</h3>
+<ol><li>Click the stacked sheets icon for <strong>Layers</strong>. Choose <strong>New layer</strong> above Background.</li>
+<li>Double-click the name and call it <strong>Callouts</strong>. Draw an arrow, apply it, then add a label on the same layer.</li>
+<li>Use the eye to hide or show the layer. Change <strong>Layer opacity</strong> to fade everything on it.</li></ol>
+<h3>Move one item or the whole layer</h3>
+<p>Choose <strong>Move → Object</strong> and drag the arrow alone. Choose <strong>Move → Layer</strong> or <strong>Move layer</strong> and drag anywhere to move both items. Nudge with the arrow keys. Press <kbd>Esc</kbd> to return to Object.</p>
+</div>
+<figure class="diagram"><div class="panel"><strong>Layers &nbsp; 2</strong><div class="line">Layer opacity <small>80%</small></div><div class="line chosen">Callouts <small>Selected</small></div><div class="line">Background</div>
+<div class="chips"><span>+ New layer</span><span>↑</span><span>↓</span></div><div class="chips"><span>Move layer</span><span class="chosen">Resize layer</span></div><div class="line"><small>Width (px)<br>320</small><small>Height (px)<br>160</small></div><div class="line">✓ Maintain aspect ratio</div><div class="chips"><span>Apply size</span></div><div class="chips"><span>Merge down</span><span>Flatten image</span></div></div><figcaption>Callouts sits above the original.</figcaption></figure></div>
+<h3>Resize, reorder or delete</h3>
+<p>Choose <strong>Resize layer</strong>. Drag a handle, or enter pixel dimensions and click <strong>Apply size</strong>. Press <kbd>Esc</kbd> to finish. Drag a layer row or use ↑ and ↓ to change which layer appears on top. The panel’s trash icon removes the selected layer.</p>
+<h3>Combine layers</h3>
+<p><strong>Merge down</strong> joins the selected layer to the one directly below it. Show both layers and set both opacities above zero. <strong>Flatten image</strong> combines all visible layers and discards hidden ones.</p>
+<div class="callout warn"><strong>Need the layers later?</strong> Keep them separate. If you already merged or flattened, use <strong>Undo before saving</strong> to bring them back.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#gallery">Next · Gallery →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>04 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="gallery" aria-labelledby="gallery-heading">
+<div class="eyebrow"><span>05 &nbsp; / &nbsp; Gallery</span><span>Version 0.2.3</span></div>
+<h2 id="gallery-heading">Organize the Gallery</h2>
+<p class="lead">Right-click an image for everyday actions. Use Select when several images need the same change.</p>
+<div class="split"><div><h3>Find and open an image</h3>
+<p>Open <strong>Gallery</strong>, choose <strong>All Captures</strong> and search for a title or tag. Switch to the list view to compare records. If a capture is missing, clear the search and filters.</p>
+<p>Right-click a thumbnail or focus it and press <kbd>Shift</kbd> + <kbd>F10</kbd>. Choose <strong>Open</strong> to edit, or <strong>Favorite</strong> to mark the image with a star. The same menu lets you remove the star.</p></div>
+<figure class="diagram"><div class="panel"><div class="line chosen">Open</div><div class="line">☆ &nbsp; Favorite</div><div class="line">Move to group…</div><div class="line">Download image</div><div class="line">Export image with details (ZIP)</div><div class="line">Copy image</div><div class="line red">Delete</div></div><figcaption>Common right-click actions</figcaption></figure></div>
+<h3>File a capture in a group</h3>
+<ol><li>Choose <strong>Add to group…</strong> for an ungrouped image or <strong>Move to group…</strong> if it already belongs to one.</li><li>Pick a group or enter a new name and choose <strong>Create and add</strong> or <strong>Create and move</strong>.</li><li>To take the image out of a group, open the same dialog, clear the search and choose <strong>Remove from group</strong>. The image stays in All Captures.</li></ol>
+<h3>Change several items together</h3>
+<p>Choose <strong>Select</strong> and check the images. Pick a group, enter a project or add or remove tags. Check the selection count and click <strong>Apply changes</strong>, then <strong>Done</strong>.</p>
+<div class="callout"><strong>Deleted the wrong image?</strong> Open <strong>Trash</strong> and choose <strong>Restore</strong>. Delete permanently removes the item from the library and cannot be undone there.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#share">Next · Export &amp; share →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>05 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="share" aria-labelledby="share-heading">
+<div class="eyebrow"><span>06 &nbsp; / &nbsp; Export &amp; share</span><span>Version 0.2.3</span></div>
+<h2 id="share-heading">Send images with their details</h2>
+<p class="lead">Choose a plain image for a quick message or a ZIP when someone needs the source, description and tags.</p>
+<h3>Choose the scope</h3>
+<table><tr><th>Image only</th><td>Right-click a Gallery image and choose <strong>Copy image</strong> to paste it into a message or <strong>Download image</strong> to save a file.</td></tr>
+<tr><th>One with details</th><td>Save any pending edits. Right-click the Gallery image and choose <strong>Export image with details (ZIP)</strong>.</td></tr>
+<tr><th>Several</th><td>Open <strong>Export and download options</strong> in the Gallery. Check the images, verify the count and click <strong>Export selected (ZIP)</strong>.</td></tr>
+<tr><th>Entire gallery</th><td>In the same panel, choose <strong>Export entire gallery</strong>. This includes saved images across groups, even those outside your filters. Trash and drafts are excluded.</td></tr></table>
+<figure class="diagram"><div class="panel"><div class="line"><b>Export images with details</b><em>Export entire gallery (12)</em></div><div class="chips">2 selected &nbsp; <span>Clear</span><span class="hot">Export selected (ZIP)</span></div></div><figcaption>Export selected includes only the two checked images.</figcaption></figure>
+<h3>What the recipient opens</h3>
+<p>Extract the entire ZIP, keep its contents together and open <code>index.html</code> in a browser. The recipient can browse the images offline without installing CaptureFolio.</p>
+<ul><li>Each image has a matching <strong>.txt</strong> file with its details.</li><li>Open <strong>gallery.csv</strong> in a spreadsheet to sort the records.</li><li>Use <strong>metadata.json</strong> for structured, readable data.</li></ul>
+<div class="callout warn"><strong>Check before sending.</strong> Inspect the exported files for sensitive text, private URLs or visible personal details. Keep your restorable backup ZIP private.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#backup">Next · Backup &amp; restore →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>06 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="backup" aria-labelledby="backup-heading">
+<div class="eyebrow"><span>07 &nbsp; / &nbsp; Backup &amp; restore</span><span>Version 0.2.3</span></div>
+<h2 id="backup-heading">Protect your library</h2>
+<p class="lead">Your library lives in the current Chrome profile. Make a backup before changing computers, removing the extension or clearing its data.</p>
+<div class="split"><div>
+<h3>Save a restorable ZIP</h3>
+<ol><li>Open <strong>Settings → Backup</strong>. Restore anything you want to keep from Trash first.</li>
+<li>Choose <strong>Entire library</strong> and click <strong>Download complete backup</strong>. For a smaller archive, choose <strong>One group</strong>, pick the group and use its backup button.</li>
+<li>Wait for the download to finish. Keep a dated copy in a private location outside the Chrome profile.</li></ol></div>
+<figure class="diagram"><div class="panel"><strong>Backup</strong><div class="chips"><span class="hot">Entire library</span><span>One group</span></div><div class="line"><small>Last complete backup</small> Never</div><div class="chips"><span class="hot">Download complete backup</span><span>Restore from backup</span></div></div><figcaption>A backup includes originals, edits and hidden layers. It excludes Trash.</figcaption></figure></div>
+<h3>Restore on another computer</h3>
+<ol><li>In the destination Chrome profile, open CaptureFolio and choose <strong>Settings → Backup → Restore from backup</strong>.</li>
+<li>Choose the intact backup ZIP. Review how many captures are new, already present or in Trash.</li>
+<li>Click <strong>Restore missing items</strong>. Existing captures stay in place. Open the Gallery and check a few images and their descriptions before retiring your old copy.</li></ol>
+<h3>Using Windows folder copies?</h3>
+<p>Choose a folder in Settings to keep copies of originals, edits and details. If access pauses, choose the folder again. Moving a capture to Trash removes its managed copies.</p>
+<div class="callout warn"><strong>Keep the backup ZIP.</strong> A sharing export, a folder of copies or a metadata-only JSON file cannot restore your full editable library.</div>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a><a href="#help">Next · Shortcuts &amp; help →</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>07 &nbsp; / &nbsp; 08</span></div>
+</article>
+<article id="help" aria-labelledby="help-heading">
+<div class="eyebrow"><span>08 &nbsp; / &nbsp; Shortcuts &amp; help</span><span>Version 0.2.3</span></div>
+<h2 id="help-heading">Quick reference</h2>
+<p class="lead">Check your version at chrome://extensions. This guide covers CaptureFolio 0.2.3. Earlier CaptureFlow versions have different controls.</p>
+<div class="split"><div><h3>Useful shortcuts</h3>
+<table><tr><th style="width:47%">Alt + Shift + V</th><td>Capture visible area</td></tr><tr><th>Alt + Shift + G</th><td>Open Gallery</td></tr><tr><th>Ctrl + S / ⌘ + S</th><td>Save in the editor</td></tr><tr><th>Shift + F10</th><td>Open a focused image’s menu</td></tr></table>
+<p>Change Chrome’s extension shortcuts at <code>chrome://extensions/shortcuts</code>. You can assign a key for Full page there.</p></div>
+<figure class="diagram"><div class="panel"><strong>Settings · Preferences</strong><div class="line">✓ &nbsp; Duplicate detection</div><div class="line">✓ &nbsp; Confirm before delete</div><div class="line">✓ &nbsp; Capture page information</div><div class="line">✓ &nbsp; Auto-fill title and description</div><div class="line">✓ &nbsp; Suggest groups, projects and tags</div><div class="chips"><span>System</span><span>Light</span><span>Dark</span></div></div><figcaption>Example preferences and themes</figcaption></figure></div>
+<h3>When something looks wrong</h3>
+<table><tr><th>Capture fails</th><td>Try a regular website. Chrome restricts access to internal pages and the Web Store. For pages that keep loading, try Visible area.</td></tr>
+<tr><th>Layer won’t move</th><td>Apply or cancel pending edits. Check the active layer has content, is visible and has opacity above zero.</td></tr>
+<tr><th>Missing images</th><td>Check the Chrome profile, All Captures, filters and Trash. For an image on disk, choose <strong>Import image or image ZIP</strong> in the Gallery, or drag an image into it.</td></tr>
+<tr><th>Need more space</th><td>Choose <strong>Expand editor</strong> to hide details or open <strong>Sidebar</strong> from the capture menu to work alongside a page.</td></tr></table>
+<p><a href="https://5c0ttp.github.io/captureflow/support.html">Support</a> &nbsp; · &nbsp; <a href="https://5c0ttp.github.io/captureflow/privacy-policy.html">Privacy policy</a> &nbsp; · &nbsp; <a href="https://5c0ttp.github.io/captureflow/">Earlier CaptureFlow documentation</a></p>
+
+<div class="end"></div>
+<footer><a href="#top">Back to top</a></footer>
+<div class="folio"><a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">CaptureFolio &nbsp; / &nbsp; User guide</a><span>08 &nbsp; / &nbsp; 08</span></div>
+</article>
+</main></div>
+<script>
+const links = Array.from(document.querySelectorAll('nav a'));
+const chapters = Array.from(document.querySelectorAll('article'));
+function highlight() {
+  let active = 0;
+  chapters.forEach((chapter, i) => { if (chapter.getBoundingClientRect().top <= 100) active = i; });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) active = chapters.length - 1;
+  links.forEach((link, i) => {
+    if (i === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', highlight, { passive: true });
+highlight();
+</script>
+</body>
+</html>

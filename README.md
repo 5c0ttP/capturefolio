@@ -4,4 +4,4 @@
 
 This guide covers capturing, editing, layers, gallery organization, exports and backups in Chrome. Choose **Print / Save PDF** in the guide for an offline copy.
 
-[Earlier CaptureFlow documentation](https://5c0ttp.github.io/captureflow/)
+[Privacy policy](https://5c0ttp.github.io/capturefolio/privacy-policy.html) · [Earlier CaptureFlow documentation](https://5c0ttp.github.io/captureflow/)

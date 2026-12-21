@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Privacy policy for CaptureFlow and CaptureFolio, including local screenshot storage, permissions, backups, and deletion." />
+    <title>Privacy Policy | CaptureFlow and CaptureFolio</title>
+    <link rel="canonical" href="https://5c0ttp.github.io/capturefolio/privacy-policy.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23172d26%22%20rx%3D%227%22%2F%3E%3Cpath%20d%3D%22M6%2012V6h6m8%200h6v6m0%208v6h-6m-8%200H6v-6%22%20stroke%3D%22%23ff986a%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+    <style>
+      :root { color: #241f18; background: #f5f1e8; font-family: "Segoe UI", Arial, sans-serif; }
+      body { margin: 0; }
+      main { max-width: 760px; margin: 0 auto; padding: 24px clamp(12px, 3vw, 24px) 56px; overflow-wrap: anywhere; }
+      nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 4px 24px; font-weight: 600; }
+      nav a { color: #205745; text-underline-offset: 3px; }
+      article { background: #fffdf8; border: 1px solid #e4d9ca; border-radius: 24px; padding: clamp(24px, 6vw, 56px); box-shadow: 0 20px 50px rgba(58,42,24,.1); }
+      h1 { margin-top: 0; font-size: clamp(2rem, 6vw, 3.4rem); letter-spacing: -.04em; }
+      h2 { margin-top: 2rem; }
+      p, li { color: #554b40; line-height: 1.7; }
+      strong { color: #241f18; }
+      a { color: #8e3528; }
+      .updated { color: #6d6357; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="CaptureFolio">
+        <a href="https://5c0ttp.github.io/capturefolio/guides/0.2.3/">← CaptureFolio user guide</a>
+        <a href="https://5c0ttp.github.io/captureflow/support.html">Support</a>
+      </nav>
+      <article>
+        <h1>CaptureFlow and CaptureFolio Privacy Policy</h1>
+        <p class="updated"><strong>Last updated</strong> December 20, 2026</p>
+        <p>This policy covers CaptureFlow 0.2.2 and its upcoming update, CaptureFolio 0.2.3. Both versions store your library in your Chrome profile. The developer does not receive your images, library or browsing history through the extension.</p>
+
+        <h2>What the extension saves</h2>
+        <p>When you start a capture, the extension saves the screenshot, capture time, capture type, image and browser dimensions, and, by default, the page and tab titles, URL and domain. A screenshot can contain anything visible in the area you capture. The extension does not record a history of other pages you visit.</p>
+        <p>When you import a PNG, JPEG or WebP file, the extension stores the image, filename, file type and dimensions. The original can contain embedded details such as the author, camera model or GPS location. CaptureFolio can display these details and write image properties you choose into an edited PNG. Editing the copy leaves the original intact.</p>
+        <p>Your library also stores descriptions (called Notes in CaptureFlow), tags, groups, projects, favorites and edits. The extension uses this information to display, search, organize and edit your images. It processes images and checks for duplicates on your device.</p>
+
+        <h2>Page information in CaptureFolio 0.2.3</h2>
+        <p>These three controls are on by default in <strong>Settings</strong>.</p>
+        <ul>
+          <li><strong>Capture page information</strong> saves the source details listed above. Turn it off to give new screenshots a timestamped name and omit page and tab titles, URLs, domains and page-derived descriptions. The extension still checks the active tab to take the screenshot. This setting does not hide visible text in the image or change earlier captures or imports.</li>
+          <li><strong>Auto-fill title and description</strong> can use the site name, main heading, page description and a visible selection of 500 characters or fewer outside editable fields. Selected-region captures skip the text selection. Turn off auto-fill to keep the source title and URL without an automatic description. Turning off page information also disables automatic filling.</li>
+          <li><strong>Suggest groups, projects and tags</strong> uses local image details and your library. Suggestions are applied only when you choose them.</li>
+        </ul>
+        <p>When you choose <strong>Auto-fill</strong> on a saved image, the editor uses details already on your device, including available image metadata.</p>
+        <p><strong>Before sharing, check the description and source link.</strong> The description can include text outside the screenshot. A full URL may contain search terms or other private information.</p>
+
+        <h2>Website and clipboard access</h2>
+        <p>The toolbar uses temporary access to the active tab. For captures across tabs from the side panel, Chrome can grant optional, ongoing access to all websites. CaptureFolio explains this before requesting it. You can decline or revoke access in Chrome and still use the Gallery and toolbar.</p>
+        <p>In CaptureFolio, pasting an image into the Gallery or editor reads the image from your clipboard. Pasting into the data editor reads text. Chrome may ask for permission. Copy actions put the chosen image or text on your clipboard.</p>
+
+        <h2>Storage and sharing</h2>
+        <p>The extension stores images, metadata and most settings in IndexedDB. It uses localStorage for interface preferences such as Gallery layout and backup reminders. Both are local to your Chrome profile.</p>
+        <p>The extension has no account system, analytics, ads or cloud upload. It does not send your library to the developer or third parties, sell your data, or use it for advertising, lending, credit decisions or unrelated purposes. Opening a source link visits that website in your browser. Files you save in a shared or synced folder may be accessible to others through that service.</p>
+
+        <h2>Exports and backups</h2>
+        <ul>
+          <li><strong>Image exports.</strong> CaptureFolio can export one image, a selection or the Gallery as a ZIP with an offline index, text files, CSV and JSON. These files can include source links, titles, descriptions, tags, project and group names, and capture details. Images can retain embedded metadata. You can import supported image ZIPs to add images and details.</li>
+          <li><strong>Metadata exports.</strong> The Settings JSON includes library details and preferences without image files. Neither metadata exports nor image ZIPs restore the editable library. CaptureFlow 0.2.2 ZIPs are exports.</li>
+          <li><strong>Restorable backups.</strong> CaptureFolio can back up the entire library or one group. Both exclude captures in Trash and can contain drafts, original images, edits, descriptions, tags, projects, groups and <strong>hidden layers</strong>. Keep backups private, especially if you cropped or covered sensitive information. Full backups also include portable preferences. Folder access permissions are excluded.</li>
+        </ul>
+        <p>Restoring a backup reads the ZIP locally, previews its contents and adds missing items without replacing existing captures. A full backup can apply preferences to an empty library.</p>
+
+        <h2>Downloads and optional Windows folder copies</h2>
+        <p>Chrome provides download paths so the extension can show saved files and check managed copies. If you enable folder copies, the extension keeps image, JSON and Markdown files up to date in the chosen folder. Filenames can include titles, projects or tags. The extension stores the folder name and the access handle Chrome grants, or uses a dedicated Downloads folder when the folder picker is unavailable.</p>
+
+        <h2>How to delete your data</h2>
+        <p>Items in Trash stay in your profile until permanently deleted. Use <strong>Delete all data</strong> in Settings to clear the local library and preferences. Clearing the extension’s data, removing the Chrome profile or uninstalling the extension can also erase the local library.</p>
+        <p>If folder copying is enabled and the folder is accessible, CaptureFolio removes matching managed copies when you move an image to Trash or choose Delete all data. Changing folders or turning copying off leaves earlier files in place. Check those folders separately. Manually downloaded files and backups remain until you delete them. Deleting a downloaded file does not delete the library record.</p>
+
+        <h2>Security and Limited Use</h2>
+        <p>The extension does not execute remotely hosted code. Its use of information received from Chrome APIs follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>.</p>
+
+        <h2>Updates and contact</h2>
+        <p>Before changes to data practices take effect, the developer will update this policy, in-product disclosures and Chrome Web Store disclosures.</p>
+        <p>For privacy questions, use the Support section of the <a href="https://chromewebstore.google.com/detail/captureflow/hednpbkmifhjcpjfpncneleonhaknpdk">Chrome Web Store listing</a>. Support requests do not automatically include your library. Only include details you are comfortable sharing.</p>
+      </article>
+    </main>
+  </body>
+</html>

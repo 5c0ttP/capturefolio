@@ -30,13 +30,15 @@
       </nav>
       <article>
         <h1>CaptureFlow and CaptureFolio Privacy Policy</h1>
-        <p class="updated"><strong>Last updated</strong> December 20, 2026</p>
-        <p>This policy covers CaptureFlow 0.2.2 and its upcoming update, CaptureFolio 0.2.3. Both versions store your library in your Chrome profile. The developer does not receive your images, library or browsing history through the extension.</p>
+        <p class="updated"><strong>Last updated</strong> December 21, 2026</p>
+        <p>This policy covers CaptureFlow 0.2.2 and CaptureFolio 0.2.3. Both versions store your library in your Chrome profile. The developer does not receive your images, library or browsing history through the extension.</p>
 
         <h2>What the extension saves</h2>
-        <p>When you start a capture, the extension saves the screenshot, capture time, capture type, image and browser dimensions, and, by default, the page and tab titles, URL and domain. A screenshot can contain anything visible in the area you capture. The extension does not record a history of other pages you visit.</p>
+        <p>When you save a capture, the extension stores the screenshot, capture time, capture type, image and browser dimensions, and, by default, the page and tab titles, URL and domain. A screenshot can contain anything visible in the area you capture. The extension does not record a history of other pages you visit.</p>
         <p>When you import a PNG, JPEG or WebP file, the extension stores the image, filename, file type and dimensions. The original can contain embedded details such as the author, camera model or GPS location. CaptureFolio can display these details and write image properties you choose into an edited PNG. Editing the copy leaves the original intact.</p>
         <p>Your library also stores descriptions (called Notes in CaptureFlow), tags, groups, projects, favorites and edits. The extension uses this information to display, search, organize and edit your images. It processes images and checks for duplicates on your device.</p>
+
+        <p>In 0.2.3, <strong>Automatically save new captures to Gallery</strong> is on by default. Turn it off to decide which screenshots to keep. Choose <strong>Save</strong> in the editor before closing it or the new screenshot will be discarded. Imported images still go into the library.</p>
 
         <h2>Page information in CaptureFolio 0.2.3</h2>
         <p>These three controls are on by default in <strong>Settings</strong>.</p>
@@ -48,8 +50,14 @@
         <p>When you choose <strong>Auto-fill</strong> on a saved image, the editor uses details already on your device, including available image metadata.</p>
         <p><strong>Before sharing, check the description and source link.</strong> The description can include text outside the screenshot. A full URL may contain search terms or other private information.</p>
 
-        <h2>Website and clipboard access</h2>
-        <p>The toolbar uses temporary access to the active tab. For captures across tabs from the side panel, Chrome can grant optional, ongoing access to all websites. CaptureFolio explains this before requesting it. You can decline or revoke access in Chrome and still use the Gallery and toolbar.</p>
+        <h2>Chrome permissions and clipboard access</h2>
+        <ul>
+          <li><strong>Active tab</strong> (<code>activeTab</code>) gives temporary access to the current tab after you invoke the extension. The toolbar and capture shortcuts use it to take a screenshot and read the source details allowed by your settings.</li>
+          <li><strong>Page scripts</strong> (<code>scripting</code>) let packaged code measure the page, read permitted page details, display a selection overlay, and scroll and stitch a full page when you request a capture.</li>
+          <li><strong>Side panel</strong> (<code>sidePanel</code>) displays your Gallery beside the current website. Opening it does not grant access to all sites.</li>
+          <li><strong>Optional access to all websites</strong> (<code>&lt;all_urls&gt;</code>) lets you start captures from the sidebar after switching tabs. In 0.2.3, choose <strong>Continue in Chrome</strong> to see the browser prompt. This access persists until changed in Chrome. You can cancel, decline or revoke it under the extension’s site access settings and still use the toolbar and Gallery. The extension does not continuously record pages.</li>
+          <li><strong>Downloads</strong> (<code>downloads</code>) saves requested files, checks completion and lets you locate downloads. If you enable the Downloads folder fallback, the extension also looks up, replaces and removes its own managed copies.</li>
+        </ul>
         <p>In CaptureFolio, pasting an image into the Gallery or editor reads the image from your clipboard. Pasting into the data editor reads text. Chrome may ask for permission. Copy actions put the chosen image or text on your clipboard.</p>
 
         <h2>Storage and sharing</h2>
@@ -58,21 +66,21 @@
 
         <h2>Exports and backups</h2>
         <ul>
-          <li><strong>Image exports.</strong> CaptureFolio can export one image, a selection or the Gallery as a ZIP with an offline index, text files, CSV and JSON. These files can include source links, titles, descriptions, tags, project and group names, and capture details. Images can retain embedded metadata. You can import supported image ZIPs to add images and details.</li>
-          <li><strong>Metadata exports.</strong> The Settings JSON includes library details and preferences without image files. Neither metadata exports nor image ZIPs restore the editable library. CaptureFlow 0.2.2 ZIPs are exports.</li>
-          <li><strong>Restorable backups.</strong> CaptureFolio can back up the entire library or one group. Both exclude captures in Trash and can contain drafts, original images, edits, descriptions, tags, projects, groups and <strong>hidden layers</strong>. Keep backups private, especially if you cropped or covered sensitive information. Full backups also include portable preferences. Folder access permissions are excluded.</li>
+          <li><strong>Image exports.</strong> CaptureFolio can export one image, a selection or the Gallery as a ZIP with an offline index, text files, CSV and JSON. These files can include source links, titles, descriptions, tags, project and group names, and capture details. Images can retain embedded metadata. Check the files before sharing. Even after renaming an image or editing its link, the details may include the original tab title or imported filename. You can import supported image ZIPs to add images and details.</li>
+          <li><strong>Metadata exports.</strong> Settings JSON includes saved capture details, groups, projects, tags and portable preferences. It excludes image files, drafts and Trash. Sharing exports omit editable layers, action history and local folder details. If a saved edit is missing, the Gallery asks before exporting the original, which may reveal details you covered or cropped out. Neither metadata exports nor image ZIPs restore the editable library.</li>
+          <li><strong>Restorable backups.</strong> In 0.2.3, save open work before backing up the entire library or one group. Both backups exclude Trash and unsaved work. They can include stored drafts, original images, edits, descriptions, tags, projects, groups and <strong>hidden layers</strong>. Keep backups private, especially if you cropped or covered sensitive information. Full backups also include portable preferences. Folder access permissions are excluded.</li>
         </ul>
-        <p>Restoring a backup reads the ZIP locally, previews its contents and adds missing items without replacing existing captures. A full backup can apply preferences to an empty library.</p>
+        <p>Restoring a backup reads the ZIP locally, previews its contents and adds missing items without replacing existing captures. A full backup can apply preferences to an empty library. Use <strong>Restore from backup</strong> for compatible CaptureFlow 0.2.2 complete backups. Items in Trash in an older backup stay in Trash on restore. Use Gallery import for older image exports.</p>
 
         <h2>Downloads and optional Windows folder copies</h2>
-        <p>Chrome provides download paths so the extension can show saved files and check managed copies. If you enable folder copies, the extension keeps image, JSON and Markdown files up to date in the chosen folder. Filenames can include titles, projects or tags. The extension stores the folder name and the access handle Chrome grants, or uses a dedicated Downloads folder when the folder picker is unavailable.</p>
+        <p>Chrome provides download paths so the extension can show saved files and check managed copies. If you enable folder copies, the extension keeps image, JSON and Markdown files up to date in the chosen folder. Filenames can include titles, projects or tags. With your permission, the extension stores the folder name and a handle for read and write access. Turning copies off stops updates but can leave the saved handle in your profile. If the picker is unavailable, the extension can use a dedicated folder in Downloads and check Chrome’s download records to find its own files.</p>
 
         <h2>How to delete your data</h2>
-        <p>Items in Trash stay in your profile until permanently deleted. Use <strong>Delete all data</strong> in Settings to clear the local library and preferences. Clearing the extension’s data, removing the Chrome profile or uninstalling the extension can also erase the local library.</p>
-        <p>If folder copying is enabled and the folder is accessible, CaptureFolio removes matching managed copies when you move an image to Trash or choose Delete all data. Changing folders or turning copying off leaves earlier files in place. Check those folders separately. Manually downloaded files and backups remain until you delete them. Deleting a downloaded file does not delete the library record.</p>
+        <p>Items in Trash stay in your profile until you permanently delete them. Restore any items you want to keep before making a backup. Use <strong>Delete all data</strong> in Settings to clear the local library and preferences. Clearing extension data, removing the Chrome profile or uninstalling the extension can erase the local library. The developer has no recovery copy.</p>
+        <p>If folder copying is enabled and the folder is accessible, CaptureFolio removes matching managed copies when you move an image to Trash or choose Delete all data. If access is interrupted, deletion may be blocked or files may remain on disk. Changing folders or turning copying off leaves earlier files in place. Check those folders separately. Manually downloaded files and backups remain until you delete them. Deleting a downloaded file does not delete the library record.</p>
 
         <h2>Security and Limited Use</h2>
-        <p>The extension does not execute remotely hosted code. Its use of information received from Chrome APIs follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>.</p>
+        <p>The extension does not add a password or its own encryption to your library, folder copies, exports or backups. Protect access to your Chrome profile and the files you save. The extension does not execute remotely hosted code. The extension uses information from Chrome APIs only to provide the features described here. Its use and transfer of this information adhere to the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store Limited Use requirements</a>.</p>
 
         <h2>Updates and contact</h2>
         <p>Before changes to data practices take effect, the developer will update this policy, in-product disclosures and Chrome Web Store disclosures.</p>

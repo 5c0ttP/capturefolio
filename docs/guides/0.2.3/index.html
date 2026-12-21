@@ -126,7 +126,7 @@ li{margin-bottom:9px}
 <figure class="diagram"><div class="panel"><strong>CaptureFolio</strong><div class="line">Delay <small>Now &nbsp; 3 sec &nbsp; 5 sec &nbsp; 10 sec</small></div>
 <div class="row hot">Visible area</div><div class="row blue">Full page</div><div class="row violet">Selected region</div><div class="chips"><span>Gallery</span><span>Sidebar</span><span>Settings</span></div></div><figcaption>The capture menu, simplified</figcaption></figure></div>
 <h3>Give the capture a useful name</h3>
-<p>The original goes into the current Chrome profile. In the editor, check the title, make your changes and click the disk icon to <strong>Save</strong>. Open <strong>Gallery</strong> from the menu and search for the title.</p>
+<p>By default, the original goes straight into your Gallery. Check the title and click <strong>Save</strong> to keep edits. If you turn off <strong>Automatically save new captures to Gallery</strong> in Settings, save the screenshot before closing the editor or you’ll lose it.</p>
 <div class="callout"><strong>Capturing a menu?</strong> Choose a 5-second delay and <strong>Visible area</strong>. Open the menu on the page while the timer runs and keep it open until the capture finishes.</div>
 <p class="paper" style="margin-top:24px"><strong>In this guide</strong> &nbsp; 02 Details &nbsp; · &nbsp; 03 Editing &nbsp; · &nbsp; 04 Layers &nbsp; · &nbsp; 05 Gallery<br>06 Sharing &nbsp; · &nbsp; 07 Backups &nbsp; · &nbsp; 08 Shortcuts and help</p>
 
@@ -148,7 +148,7 @@ li{margin-bottom:9px}
 <table><tr><th>Group</th><td>Choose one home for the capture, such as Reports.</td></tr><tr><th>Project</th><td>Connect related work across groups, such as Summer fieldwork.</td></tr><tr><th>Tags</th><td>Use short keywords separated by commas. Remove a tag with its × control or edit the list, then save.</td></tr></table>
 <h3>Check automatic suggestions</h3>
 <p><strong>Auto-fill</strong> looks for missing title and description text in saved details or available image information. It keeps text you already entered. Some pages provide very little information.</p>
-<div class="callout"><strong>For more privacy</strong>, open <strong>Settings → Preferences</strong>. Capture page information is on by default. Turn it off for future captures, or adjust automatic text and suggestions separately. Review source links and descriptions before sharing.</div>
+<div class="callout"><strong>For more privacy</strong>, open <strong>Settings → Preferences</strong>. Turn off <strong>Capture page information</strong> to omit source details on future screenshots. By default, auto-fill can include selected text or a page description outside the image.</div>
 
 <div class="end"></div>
 <footer><a href="#top">Back to top</a><a href="#editing">Next · Edit &amp; save →</a></footer>
@@ -229,7 +229,7 @@ li{margin-bottom:9px}
 <h3>What the recipient opens</h3>
 <p>Extract the entire ZIP, keep its contents together and open <code>index.html</code> in a browser. The recipient can browse the images offline without installing CaptureFolio.</p>
 <ul><li>Each image has a matching <strong>.txt</strong> file with its details.</li><li>Open <strong>gallery.csv</strong> in a spreadsheet to sort the records.</li><li>Use <strong>metadata.json</strong> for structured, readable data.</li></ul>
-<div class="callout warn"><strong>Check before sending.</strong> Inspect the exported files for sensitive text, private URLs or visible personal details. Keep your restorable backup ZIP private.</div>
+<div class="callout warn"><strong>Check before sending.</strong> Review images, descriptions, URLs and embedded metadata. Details can retain the original tab title or filename. Keep backup ZIPs private.</div>
 
 <div class="end"></div>
 <footer><a href="#top">Back to top</a><a href="#backup">Next · Backup &amp; restore →</a></footer>
@@ -244,13 +244,13 @@ li{margin-bottom:9px}
 <ol><li>Open <strong>Settings → Backup</strong>. Restore anything you want to keep from Trash first.</li>
 <li>Choose <strong>Entire library</strong> and click <strong>Download complete backup</strong>. For a smaller archive, choose <strong>One group</strong>, pick the group and use its backup button.</li>
 <li>Wait for the download to finish. Keep a dated copy in a private location outside the Chrome profile.</li></ol></div>
-<figure class="diagram"><div class="panel"><strong>Backup</strong><div class="chips"><span class="hot">Entire library</span><span>One group</span></div><div class="line"><small>Last complete backup</small> Never</div><div class="chips"><span class="hot">Download complete backup</span><span>Restore from backup</span></div></div><figcaption>A backup includes originals, edits and hidden layers. It excludes Trash.</figcaption></figure></div>
+<figure class="diagram"><div class="panel"><strong>Backup</strong><div class="chips"><span class="hot">Entire library</span><span>One group</span></div><div class="line"><small>Last complete backup</small> Never</div><div class="chips"><span class="hot">Download complete backup</span><span>Restore from backup</span></div></div><figcaption>Backups include stored drafts, originals, edits and hidden layers. Save open work first. Trash is excluded.</figcaption></figure></div>
 <h3>Restore on another computer</h3>
 <ol><li>In the destination Chrome profile, open CaptureFolio and choose <strong>Settings → Backup → Restore from backup</strong>.</li>
 <li>Choose the intact backup ZIP. Review how many captures are new, already present or in Trash.</li>
 <li>Click <strong>Restore missing items</strong>. Existing captures stay in place. Open the Gallery and check a few images and their descriptions before retiring your old copy.</li></ol>
 <h3>Using Windows folder copies?</h3>
-<p>Choose a folder in Settings to keep copies of originals, edits and details. If access pauses, choose the folder again. Moving a capture to Trash removes its managed copies.</p>
+<p>In Settings, choose a folder for automatic copies. Trash removes managed copies while connected. If access pauses, reload Settings and choose <strong>Reconnect</strong>. Check for leftover files.</p>
 <div class="callout warn"><strong>Keep the backup ZIP.</strong> A sharing export, a folder of copies or a metadata-only JSON file cannot restore your full editable library.</div>
 
 <div class="end"></div>
@@ -269,7 +269,7 @@ li{margin-bottom:9px}
 <table><tr><th>Capture fails</th><td>Try a regular website. Chrome restricts access to internal pages and the Web Store. For pages that keep loading, try Visible area.</td></tr>
 <tr><th>Layer won’t move</th><td>Apply or cancel pending edits. Check the active layer has content, is visible and has opacity above zero.</td></tr>
 <tr><th>Missing images</th><td>Check the Chrome profile, All Captures, filters and Trash. For an image on disk, choose <strong>Import image or image ZIP</strong> in the Gallery, or drag an image into it.</td></tr>
-<tr><th>Need more space</th><td>Choose <strong>Expand editor</strong> to hide details or open <strong>Sidebar</strong> from the capture menu to work alongside a page.</td></tr></table>
+<tr><th>Need more space</th><td>Choose <strong>Expand editor</strong> to hide details or open <strong>Sidebar</strong> beside the page.</td></tr><tr><th>Sidebar access</th><td>Capturing across tabs from the sidebar needs optional access to all sites. Decline and use the toolbar for one tab.</td></tr></table>
 <p><a href="https://5c0ttp.github.io/captureflow/support.html">Support</a> &nbsp; · &nbsp; <a href="https://5c0ttp.github.io/capturefolio/privacy-policy.html">Privacy policy</a> &nbsp; · &nbsp; <a href="https://5c0ttp.github.io/captureflow/">Earlier CaptureFlow documentation</a></p>
 
 <div class="end"></div>
